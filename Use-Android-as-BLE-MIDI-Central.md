@@ -21,9 +21,13 @@ And then, setup the event listeners.
 When you want to change the UI objects(update ListView or something), send a message with a `Handler`.
 
 ```java
+// Listener for Device disconnection
 bleMidiCentralProvider.setOnMidiDeviceAttachedListener(new OnMidiDeviceAttachedListener() {
     @Override
     public void onMidiInputDeviceAttached(MidiInputDevice midiInputDevice) {
+        // attach the MIDI Input Listener(defined at below)
+        midiInputDevice.setOnMidiInputEventListener(onMidiInputEventListener);
+
         // TODO process event
     }
 
@@ -33,6 +37,20 @@ bleMidiCentralProvider.setOnMidiDeviceAttachedListener(new OnMidiDeviceAttachedL
     }
 });
 
+// Listener for Device disconnection
+bleMidiCentralProvider.setOnMidiDeviceDetachedListener(new OnMidiDeviceDetachedListener() {
+    @Override
+    public void onMidiInputDeviceDetached(MidiInputDevice midiInputDevice) {
+        // TODO process event
+    }
+
+    @Override
+    public void onMidiOutputDeviceDetached(MidiOutputDevice midiOutputDevice) {
+        // TODO process event
+    }
+});
+
+// Listener for MIDI Event
 OnMidiInputEventListener onMidiInputEventListener = new OnMidiInputEventListener() {
     @Override
     public void onMidiNoteOn(MidiInputDevice sender, int channel, int note, int velocity) {
@@ -42,6 +60,8 @@ OnMidiInputEventListener onMidiInputEventListener = new OnMidiInputEventListener
     // TODO implement other method
     ...
 }
+
+...
 ```
 
 Now, call `startScanDevice` method to scan the BLE MIDI devices.
