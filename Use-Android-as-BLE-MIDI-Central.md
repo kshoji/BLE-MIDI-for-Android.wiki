@@ -1,6 +1,9 @@
- `Central` means `BLE MIDI Device's client`.
+`Central` means `BLE MIDI Device's client`.
+
+## Initialise Library
 
 At first, create `BleMidiCentralProvider` instance with `Context`
+
 ```java
 import jp.kshoji.blemidi;
 
@@ -16,16 +19,36 @@ public void onCreate(final Bundle savedInstanceState) {
 ...
 ```
 
-And then, setup the event listeners.
-**Note:** These event listeners' `onMidi...` method will be called from a `Thread` not on the `UI thread`.
-When you want to change the UI objects(update ListView or something), send a message with a `Handler`.
+## Find Devices
+
+Now, call `startScanDevice` method to scan the BLE MIDI devices.
+
+```java
+bleMidiCentralProvider.startScanDevice(30000); // scan device 30 seconds(30000 milli seconds).
+```
+
+Set the argument to zero or minus value, the library keep scanning device infinitely.
+
+```java
+bleMidiCentralProvider.startScanDevice(0); // scan device forever
+```
+
+Stop the scanning manually, call `stopScanDevice` method.
+
+```java
+bleMidiCentralProvider.stopScanDevice(); // stop scanning device
+```
+
+## Event Listeners for Connection / Disconnection
+
+Attach the `OnMidiDeviceAttachedListener` and `OnMidiDeviceDetachedListener` instance to the `BleMidiCentralProvider`.
 
 ```java
 // Listener for Device disconnection
 bleMidiCentralProvider.setOnMidiDeviceAttachedListener(new OnMidiDeviceAttachedListener() {
     @Override
     public void onMidiInputDeviceAttached(MidiInputDevice midiInputDevice) {
-        // attach the MIDI Input Listener(defined at below)
+        // attach the MIDI Input Listener
         midiInputDevice.setOnMidiInputEventListener(onMidiInputEventListener);
 
         // TODO process event
@@ -50,6 +73,16 @@ bleMidiCentralProvider.setOnMidiDeviceDetachedListener(new OnMidiDeviceDetachedL
     }
 });
 
+...
+```
+
+## Receive MIDI Events
+
+Attach the `OnMidiInputEventListener` instance to the `MidiInputDevice`.
+**Note:** These event listeners' `onMidi...` method will be called from a `Thread` not on the `UI thread`.
+When you want to change the UI objects(update ListView or something), send a message with a `Handler`.
+
+```java
 // Listener for MIDI Event
 OnMidiInputEventListener onMidiInputEventListener = new OnMidiInputEventListener() {
     @Override
@@ -57,15 +90,29 @@ OnMidiInputEventListener onMidiInputEventListener = new OnMidiInputEventListener
         // TODO process note on event
     }
 
-    // TODO implement other method
+    // TODO implement other methods
     ...
 }
 
 ...
+
+midiInputDevice.setOnMidiInputEventListener(onMidiInputEventListener);
+
+...
 ```
 
-Now, call `startScanDevice` method to scan the BLE MIDI devices.
+## Send MIDI Events
+
+Use `MidiOutputDevice` instance's methods to send MIDI events.
 
 ```java
-bleMidiCentralProvider.startScanDevice(30000); // scan device 30 seconds(30000 milli seconds).
+noteOnButton.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        // MIDI Note On
+        midiOutputDevice.sendMidiNoteOn(channel, note, velocity);
+    }
+}
+
+...
 ```
