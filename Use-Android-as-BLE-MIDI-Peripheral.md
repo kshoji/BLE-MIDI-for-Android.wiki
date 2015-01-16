@@ -1,6 +1,9 @@
 `Peripheral` means `act as BLE MIDI Device`.
 
+## Initialise Library
+
 At first, create `BleMidiPeripheralProvider` instance with `Context`
+
 ```java
 import jp.kshoji.blemidi;
 
@@ -16,16 +19,30 @@ public void onCreate(final Bundle savedInstanceState) {
 ...
 ```
 
-And then, setup the event listeners.
-**Note:** These event listeners' `onMidi...` method will be called from a `Thread` not on the `UI thread`.
-When you want to change the UI objects(update ListView or something), send a message with a `Handler`.
+## Find Devices
+
+Now, call `startAdvertising` method to start the BLE MIDI device functions.
 
 ```java
-// Listener for Device connection
+bleMidiPeripheralProvider.startAdvertising(); // advertise device
+```
+
+To stop the device function, call `stopAdvertising` method.
+
+```java
+bleMidiPeripheralProvider.stopAdvertising(); // stop advertising device
+```
+
+## Event Listeners for Connection / Disconnection
+
+Attach the `OnMidiDeviceAttachedListener` and `OnMidiDeviceDetachedListener` instance to the `BleMidiPeripheralProvider`.
+
+```java
+// Listener for Device disconnection
 bleMidiPeripheralProvider.setOnMidiDeviceAttachedListener(new OnMidiDeviceAttachedListener() {
     @Override
     public void onMidiInputDeviceAttached(MidiInputDevice midiInputDevice) {
-        // attach the MIDI Input Listener(defined at below)
+        // attach the MIDI Input Listener
         midiInputDevice.setOnMidiInputEventListener(onMidiInputEventListener);
 
         // TODO process event
@@ -50,6 +67,16 @@ bleMidiPeripheralProvider.setOnMidiDeviceDetachedListener(new OnMidiDeviceDetach
     }
 });
 
+...
+```
+
+## Receive MIDI Events
+
+Attach the `OnMidiInputEventListener` instance to the `MidiInputDevice`.
+**Note:** These event listeners' `onMidi...` method will be called from a `Thread` not on the `UI thread`.
+When you want to change the UI objects(update ListView or something), send a message with a `Handler`.
+
+```java
 // Listener for MIDI Event
 OnMidiInputEventListener onMidiInputEventListener = new OnMidiInputEventListener() {
     @Override
@@ -57,15 +84,29 @@ OnMidiInputEventListener onMidiInputEventListener = new OnMidiInputEventListener
         // TODO process note on event
     }
 
-    // TODO implement other method
+    // TODO implement other methods
     ...
 }
 
 ...
+
+midiInputDevice.setOnMidiInputEventListener(onMidiInputEventListener);
+
+...
 ```
 
-Now, call `startAdvertising` method to start the BLE MIDI device functions.
+## Send MIDI Events
+
+Use `MidiOutputDevice` instance's methods to send MIDI events.
 
 ```java
-bleMidiPeripheralProvider.startAdvertising(); // starts the peripheral function
+noteOnButton.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        // MIDI Note On
+        midiOutputDevice.sendMidiNoteOn(channel, note, velocity);
+    }
+}
+
+...
 ```
