@@ -116,3 +116,26 @@ noteOnButton.setOnClickListener(new View.OnClickListener() {
 
 ...
 ```
+
+## Disconnect Device
+
+Call the `BleMidiCentralProvider.disconnectDevice()` method with an argument `MidiInputDevice` or `MidiOutputDevice`.
+
+```java
+bleMidiCentralProvider.disconnectDevice(midiOutputDevice);
+```
+
+## Terminate using the library
+
+Call `BleMidiCentralProvider.terminate()` method at the Activity's `onDestroy()` method.
+
+```java
+@Override
+protected void onDestroy() {
+    super.onDestroy();
+
+    if (bleMidiCentralProvider != null) {
+        bleMidiCentralProvider.terminate();
+    }
+}
+```
