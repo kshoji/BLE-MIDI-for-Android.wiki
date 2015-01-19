@@ -12,7 +12,7 @@ repositories {
 }
 
 dependencies {
-    // if you need the latest library, specify `0.0.3-SNAPSHOT` instead of `0.0.2`
-    compile 'jp.kshoji:midi-driver:0.0.2:@aar'
+    // if you need the latest library, specify `0.0.4-SNAPSHOT` instead of `0.0.3`
+    compile 'jp.kshoji:midi-driver:0.0.3:@aar'
 }
 ```
