@@ -137,5 +137,7 @@ protected void onDestroy() {
     if (bleMidiCentralProvider != null) {
         bleMidiCentralProvider.terminate();
     }
+
+    ...
 }
 ```
