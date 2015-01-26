@@ -1,5 +1,15 @@
 `Central` means `BLE MIDI Device's client`.
 
+## Modify the manifest file
+To enable the Bluetooth feature on the App, add these permissions and feature on the `AndroidManifest.xml`.
+
+```xml
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="true" />
+```
+
 ## Initialise Library
 
 At first, create `BleMidiCentralProvider` instance with `Context`
