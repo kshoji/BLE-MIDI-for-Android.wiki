@@ -12,7 +12,7 @@ repositories {
 }
 
 dependencies {
-    // if you need the latest library, specify `0.0.4-SNAPSHOT` instead of `0.0.3`
-    compile 'jp.kshoji:ble-midi:0.0.3:@aar'
+    // if you need the latest library, specify `0.0.6-SNAPSHOT` instead of `0.0.5`
+    compile 'jp.kshoji:ble-midi:0.0.5:@aar'
 }
 ```
