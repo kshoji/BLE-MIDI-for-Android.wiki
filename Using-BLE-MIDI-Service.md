@@ -1,5 +1,3 @@
-> Currently, this feature has not been released yet. To test this feature, checkout the [develop](https://github.com/kshoji/BLE-MIDI-for-Android/tree/develop) branch.
-
 With using `BleMidiCentralService`, several Activity, Fragment, or Service can interact with BLE MIDI devices.  
 With using `BleMidiPeripheralService`, several Activity, Fragment, or Service can pretend as BLE MIDI devices.
 
