@@ -12,7 +12,8 @@ repositories {
 }
 
 dependencies {
-    // if you need the latest library, specify `0.0.6-SNAPSHOT` instead of `0.0.5`
-    compile 'jp.kshoji:ble-midi:0.0.5:@aar'
+    // check the latest release version with https://github.com/kshoji/BLE-MIDI-for-Android/releases/latest
+    // if you need the latest library, specify `0.0.10-SNAPSHOT` instead of `0.0.9`
+    compile 'jp.kshoji:ble-midi:0.0.9:@aar'
 }
 ```
